@@ -1,0 +1,10 @@
+services:
+  flowboard:
+    build: .
+    image: flowboard:local
+    ports:
+      - "${PORT:-8080}:8080"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp

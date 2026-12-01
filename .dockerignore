@@ -1,0 +1,11 @@
+node_modules
+dist
+dev-dist
+coverage
+docs
+.git
+.github
+.claude
+CLAUDE.md
+AGENTS.md
+*.log
