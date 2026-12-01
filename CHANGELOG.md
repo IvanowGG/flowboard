@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-01
+
+### Added
+
+- Checklists on cards: add, tick, rename, reorder and remove items, with a progress bar in the card editor.
+- A checklist progress badge (`done/total`, green when complete) on the card face.
+- Search also matches checklist item text.
+
+### Fixed
+
+- Made the keyboard drag-and-drop end-to-end test wait for pick-up, so it no longer fails on busy CI machines.
+
 ## [1.0.0] - 2026-12-01
 
 ### Added
@@ -27,5 +39,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - GitHub Actions for CI, GitHub Pages deployment and tagged releases with static zips.
 - Dockerfile (unprivileged nginx) and docker-compose for self-hosting.
 
-[Unreleased]: https://github.com/OWNER/flowboard/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/OWNER/flowboard/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/OWNER/flowboard/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/OWNER/flowboard/releases/tag/v1.0.0

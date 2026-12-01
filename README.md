@@ -26,6 +26,7 @@
 - **Boards, columns and cards.** Create as many boards as you like and switch between them from the header.
 - **Drag and drop** for cards (within and between columns) and for columns, with mouse, touch and **keyboard** (focus, `Space`, arrow keys, `Space`), built on [dnd-kit](https://dndkit.com).
 - **Card details**: description, due date (overdue, today and soon badges), labels with 9 colours, and a column picker.
+- **Checklists** inside cards, with a progress bar in the editor and a `2/3` badge on the card. Items can be renamed and reordered, and search matches them too.
 - **Search and filter** as you type: free text, quoted phrases, `#label` / `label:name`, and `due:overdue|today|week|none`. Add `?q=...` to the URL to open a filtered view.
 - **WIP limits** per column, highlighted when a column is over its limit.
 - **Undo and redo** for every change (`Ctrl+Z` / `Ctrl+Shift+Z`), including deletes and imports.
@@ -104,7 +105,7 @@ Data is stored under the `localStorage` keys `flowboard:state` and `flowboard:th
 | Light | Dark |
 | --- | --- |
 | <img src="docs/screenshots/board-light.png" alt="Light theme" width="420"> | <img src="docs/screenshots/board-dark.png" alt="Dark theme" width="420"> |
-| **Card editor** | **Keyboard shortcuts** |
+| **Card editor with checklist** | **Keyboard shortcuts** |
 | <img src="docs/screenshots/card-dialog.png" alt="Card editor dialog with labels and due date" width="420"> | <img src="docs/screenshots/shortcuts.png" alt="Keyboard shortcut reference" width="420"> |
 | **Search: `#feature`** | **Mobile** |
 | <img src="docs/screenshots/search.png" alt="Filtering cards by label" width="420"> | <img src="docs/screenshots/mobile.png" alt="Mobile layout" width="200"> |
@@ -154,7 +155,7 @@ GitHub Actions run lint, typecheck, unit tests, the build and the end-to-end sui
 
 ## Roadmap
 
-- [ ] Checklists (sub-tasks) inside cards with progress on the card face
+- [x] Checklists (sub-tasks) inside cards with progress on the card face (v1.1.0)
 - [ ] Markdown rendering for descriptions
 - [ ] Optional sync through a tiny backend or a GitHub Gist
 - [ ] Card archive and activity history
