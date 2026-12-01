@@ -37,8 +37,11 @@ test('drags a card into another column with the mouse', async ({ page }) => {
 test('moves a card with the keyboard', async ({ page }) => {
   await page.locator('.card__button', { hasText: 'Press ? to see' }).focus();
   await page.keyboard.press('Space');
+  // dnd-kit measures droppables right after pick-up; give it a frame or two under load.
+  await expect(page.locator('.card--placeholder')).toHaveCount(1);
+  await page.waitForTimeout(150);
   await page.keyboard.press('ArrowRight');
-  await page.waitForTimeout(250);
+  await page.waitForTimeout(300);
   await page.keyboard.press('Space');
 
   await expect(cardTitles(page, 'Backlog')).toHaveCount(2);
