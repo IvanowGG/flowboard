@@ -42,7 +42,9 @@ export function matchesCard(
   filter: CardFilter,
   today: Date = new Date(),
 ): boolean {
-  const haystack = `${card.title}\n${card.description}`.toLowerCase();
+  const haystack = [card.title, card.description, ...card.checklist.map((item) => item.text)]
+    .join('\n')
+    .toLowerCase();
   if (!filter.terms.every((term) => haystack.includes(term))) return false;
 
   if (filter.labels.length > 0) {

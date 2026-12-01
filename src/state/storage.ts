@@ -21,6 +21,10 @@ const cardSchema = z.object({
     .regex(/^\d{4}-\d{2}-\d{2}$/)
     .nullable()
     .default(null),
+  checklist: z
+    .array(z.object({ id, text: z.string().min(1).max(500), done: z.boolean() }))
+    .max(200)
+    .default([]),
   createdAt: z.string(),
   updatedAt: z.string(),
 });

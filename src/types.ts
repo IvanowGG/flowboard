@@ -20,6 +20,12 @@ export interface Label {
   color: LabelColor;
 }
 
+export interface ChecklistItem {
+  id: Id;
+  text: string;
+  done: boolean;
+}
+
 export interface Card {
   id: Id;
   title: string;
@@ -27,6 +33,8 @@ export interface Card {
   labelIds: Id[];
   /** Calendar date in YYYY-MM-DD format, or null. */
   dueDate: string | null;
+  /** Sub-tasks shown as a progress badge on the card. */
+  checklist: ChecklistItem[];
   createdAt: string;
   updatedAt: string;
 }

@@ -17,6 +17,11 @@ export interface BoardActions {
   addCard(columnId: Id, title: string): Id;
   updateCard(id: Id, patch: Partial<Pick<Card, 'title' | 'description' | 'labelIds' | 'dueDate'>>): void;
   deleteCard(id: Id): void;
+  addChecklistItem(cardId: Id, text: string): void;
+  toggleChecklistItem(cardId: Id, id: Id): void;
+  updateChecklistItem(cardId: Id, id: Id, text: string): void;
+  removeChecklistItem(cardId: Id, id: Id): void;
+  moveChecklistItem(cardId: Id, id: Id, toIndex: number): void;
   moveCard(id: Id, toColumnId: Id, toIndex: number): void;
   addLabel(boardId: Id, name: string, color: LabelColor): Label;
   updateLabel(boardId: Id, id: Id, patch: Partial<Omit<Label, 'id'>>): void;
@@ -77,6 +82,14 @@ export function BoardProvider({ children, initialState }: BoardProviderProps) {
       },
       updateCard: (id, patch) => dispatch({ type: 'card/update', id, patch, now: now() }),
       deleteCard: (id) => dispatch({ type: 'card/delete', id }),
+      addChecklistItem: (cardId, text) =>
+        dispatch({ type: 'checklist/add', cardId, id: createId(), text, now: now() }),
+      toggleChecklistItem: (cardId, id) => dispatch({ type: 'checklist/toggle', cardId, id, now: now() }),
+      updateChecklistItem: (cardId, id, text) =>
+        dispatch({ type: 'checklist/update', cardId, id, text, now: now() }),
+      removeChecklistItem: (cardId, id) => dispatch({ type: 'checklist/remove', cardId, id, now: now() }),
+      moveChecklistItem: (cardId, id, toIndex) =>
+        dispatch({ type: 'checklist/move', cardId, id, toIndex, now: now() }),
       moveCard: (id, toColumnId, toIndex) => dispatch({ type: 'card/move', id, toColumnId, toIndex }),
       addLabel(boardId, name, color) {
         const label = { id: createId(), name, color };

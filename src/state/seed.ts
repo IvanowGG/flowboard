@@ -19,8 +19,23 @@ export function createSeedState(now: Date = new Date(), makeId: () => string = (
   const [feature, bug, design, docs] = labels.map((l) => l.id) as [string, string, string, string];
 
   const cards: Card[] = [];
-  const card = (title: string, description: string, labelIds: string[], dueDate: string | null) => {
-    const c: Card = { id: makeId(), title, description, labelIds, dueDate, createdAt: iso, updatedAt: iso };
+  const card = (
+    title: string,
+    description: string,
+    labelIds: string[],
+    dueDate: string | null,
+    checklist: [text: string, done: boolean][] = [],
+  ) => {
+    const c: Card = {
+      id: makeId(),
+      title,
+      description,
+      labelIds,
+      dueDate,
+      checklist: checklist.map(([text, done]) => ({ id: makeId(), text, done })),
+      createdAt: iso,
+      updatedAt: iso,
+    };
     cards.push(c);
     return c.id;
   };
@@ -49,7 +64,13 @@ export function createSeedState(now: Date = new Date(), makeId: () => string = (
       id: makeId(),
       title: 'Review',
       wipLimit: 2,
-      cardIds: [card('Polish the empty states', 'Illustrations and copy for empty columns and boards.', [design], inDays(0))],
+      cardIds: [
+        card('Polish the empty states', 'Illustrations and copy for empty columns and boards.', [design], inDays(0), [
+          ['Empty column copy', true],
+          ['Empty board illustration', true],
+          ['Dark mode check', false],
+        ]),
+      ],
     },
     {
       id: makeId(),

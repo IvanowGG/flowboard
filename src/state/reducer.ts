@@ -17,6 +17,11 @@ export type Action =
       now: string;
     }
   | { type: 'card/delete'; id: Id }
+  | { type: 'checklist/add'; cardId: Id; id: Id; text: string; now: string }
+  | { type: 'checklist/toggle'; cardId: Id; id: Id; now: string }
+  | { type: 'checklist/update'; cardId: Id; id: Id; text: string; now: string }
+  | { type: 'checklist/remove'; cardId: Id; id: Id; now: string }
+  | { type: 'checklist/move'; cardId: Id; id: Id; toIndex: number; now: string }
   | { type: 'card/move'; id: Id; toColumnId: Id; toIndex: number }
   | { type: 'label/add'; boardId: Id; label: Label }
   | { type: 'label/update'; boardId: Id; id: Id; patch: Partial<Omit<Label, 'id'>> }
@@ -56,6 +61,11 @@ const omit = <T>(record: Record<Id, T>, ids: readonly Id[]): Record<Id, T> => {
 const updateBoard = (state: AppState, id: Id, fn: (board: Board) => Board): AppState => {
   const board = state.boards[id];
   return board ? { ...state, boards: { ...state.boards, [id]: fn(board) } } : state;
+};
+
+const updateCard = (state: AppState, id: Id, now: string, fn: (card: Card) => Card): AppState => {
+  const card = state.cards[id];
+  return card ? { ...state, cards: { ...state.cards, [id]: { ...fn(card), updatedAt: now } } } : state;
 };
 
 const updateColumn = (state: AppState, id: Id, fn: (column: Column) => Column): AppState => {
@@ -163,6 +173,7 @@ export function reducer(state: AppState, action: Action): AppState {
         description: '',
         labelIds: [],
         dueDate: null,
+        checklist: [],
         createdAt: action.now,
         updatedAt: action.now,
       };
@@ -222,6 +233,42 @@ export function reducer(state: AppState, action: Action): AppState {
         return { ...c, cardIds };
       });
     }
+
+    case 'checklist/add': {
+      const text = action.text.trim();
+      if (!text) return state;
+      return updateCard(state, action.cardId, action.now, (c) => ({
+        ...c,
+        checklist: [...c.checklist, { id: action.id, text, done: false }],
+      }));
+    }
+
+    case 'checklist/toggle':
+      return updateCard(state, action.cardId, action.now, (c) => ({
+        ...c,
+        checklist: c.checklist.map((i) => (i.id === action.id ? { ...i, done: !i.done } : i)),
+      }));
+
+    case 'checklist/update': {
+      const text = action.text.trim();
+      if (!text) return state;
+      return updateCard(state, action.cardId, action.now, (c) => ({
+        ...c,
+        checklist: c.checklist.map((i) => (i.id === action.id ? { ...i, text } : i)),
+      }));
+    }
+
+    case 'checklist/remove':
+      return updateCard(state, action.cardId, action.now, (c) => ({
+        ...c,
+        checklist: c.checklist.filter((i) => i.id !== action.id),
+      }));
+
+    case 'checklist/move':
+      return updateCard(state, action.cardId, action.now, (c) => {
+        const from = c.checklist.findIndex((i) => i.id === action.id);
+        return from === -1 ? c : { ...c, checklist: moveItem(c.checklist, from, action.toIndex) };
+      });
 
     case 'label/add': {
       const name = action.label.name.trim();
