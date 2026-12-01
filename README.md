@@ -6,16 +6,16 @@
 
 **A fast, offline-first kanban board with drag and drop, labels, search and dark mode.<br>No account and no server: your boards stay in your browser.**
 
-[![CI](https://github.com/OWNER/flowboard/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/flowboard/actions/workflows/ci.yml)
-[![Deploy](https://github.com/OWNER/flowboard/actions/workflows/pages.yml/badge.svg)](https://github.com/OWNER/flowboard/actions/workflows/pages.yml)
-[![Release](https://img.shields.io/github/v/release/OWNER/flowboard?sort=semver)](https://github.com/OWNER/flowboard/releases)
+[![CI](https://github.com/IvanowGG/flowboard/actions/workflows/ci.yml/badge.svg)](https://github.com/IvanowGG/flowboard/actions/workflows/ci.yml)
+[![Deploy](https://github.com/IvanowGG/flowboard/actions/workflows/pages.yml/badge.svg)](https://github.com/IvanowGG/flowboard/actions/workflows/pages.yml)
+[![Release](https://img.shields.io/github/v/release/IvanowGG/flowboard?sort=semver)](https://github.com/IvanowGG/flowboard/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
 ![PWA](https://img.shields.io/badge/PWA-installable-5A0FC8)
 
-**[Open the live demo](https://OWNER.github.io/flowboard/)**
+**[Open the live demo](https://ivanowgg.github.io/flowboard/)**
 
 <img src="docs/screenshots/board-light.png" alt="Flowboard welcome board in the light theme" width="860">
 
@@ -41,7 +41,7 @@
 ## Quick start
 
 ```bash
-git clone https://github.com/OWNER/flowboard.git && cd flowboard
+git clone https://github.com/IvanowGG/flowboard.git && cd flowboard
 npm install
 npm run dev      # http://localhost:5173/flowboard/
 ```
@@ -50,9 +50,9 @@ npm run dev      # http://localhost:5173/flowboard/
 
 | Option | Command |
 | --- | --- |
-| **Use it online** | Open <https://OWNER.github.io/flowboard/>, then choose *Install app* in the browser menu to use it as a desktop or mobile app. |
+| **Use it online** | Open <https://ivanowgg.github.io/flowboard/>, then choose *Install app* in the browser menu to use it as a desktop or mobile app. |
 | **Docker** (nginx, non-root) | `docker compose up -d` and open <http://localhost:8080> (set `PORT` to change it). |
-| **Static hosting** | Download `flowboard-vX.Y.Z-root.zip` from [Releases](https://github.com/OWNER/flowboard/releases) and serve it from any web server root. |
+| **Static hosting** | Download `flowboard-vX.Y.Z-root.zip` from [Releases](https://github.com/IvanowGG/flowboard/releases) and serve it from any web server root. |
 | **From source** | `npm install && BASE_PATH=/ npm run build`, then serve `dist/`. |
 
 ## Usage

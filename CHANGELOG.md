@@ -46,7 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - GitHub Actions for CI, GitHub Pages deployment and tagged releases with static zips.
 - Dockerfile (unprivileged nginx) and docker-compose for self-hosting.
 
-[Unreleased]: https://github.com/OWNER/flowboard/compare/v1.2.0...HEAD
-[1.2.0]: https://github.com/OWNER/flowboard/compare/v1.1.0...v1.2.0
-[1.1.0]: https://github.com/OWNER/flowboard/compare/v1.0.0...v1.1.0
-[1.0.0]: https://github.com/OWNER/flowboard/releases/tag/v1.0.0
+[Unreleased]: https://github.com/IvanowGG/flowboard/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/IvanowGG/flowboard/compare/v1.1.0...v1.2.0
+[1.1.0]: https://github.com/IvanowGG/flowboard/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/IvanowGG/flowboard/releases/tag/v1.0.0
