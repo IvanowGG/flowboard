@@ -26,6 +26,7 @@
 - **Boards, columns and cards.** Create as many boards as you like and switch between them from the header.
 - **Drag and drop** for cards (within and between columns) and for columns, with mouse, touch and **keyboard** (focus, `Space`, arrow keys, `Space`), built on [dnd-kit](https://dndkit.com).
 - **Card details**: description, due date (overdue, today and soon badges), labels with 9 colours, and a column picker.
+- **Markdown descriptions** (GitHub-flavoured) with an edit/preview toggle, sanitised with DOMPurify. Links open in a new tab.
 - **Checklists** inside cards, with a progress bar in the editor and a `2/3` badge on the card. Items can be renamed and reordered, and search matches them too.
 - **Search and filter** as you type: free text, quoted phrases, `#label` / `label:name`, and `due:overdue|today|week|none`. Add `?q=...` to the URL to open a filtered view.
 - **WIP limits** per column, highlighted when a column is over its limit.
@@ -107,8 +108,10 @@ Data is stored under the `localStorage` keys `flowboard:state` and `flowboard:th
 | <img src="docs/screenshots/board-light.png" alt="Light theme" width="420"> | <img src="docs/screenshots/board-dark.png" alt="Dark theme" width="420"> |
 | **Card editor with checklist** | **Keyboard shortcuts** |
 | <img src="docs/screenshots/card-dialog.png" alt="Card editor dialog with labels and due date" width="420"> | <img src="docs/screenshots/shortcuts.png" alt="Keyboard shortcut reference" width="420"> |
-| **Search: `#feature`** | **Mobile** |
-| <img src="docs/screenshots/search.png" alt="Filtering cards by label" width="420"> | <img src="docs/screenshots/mobile.png" alt="Mobile layout" width="200"> |
+| **Markdown description (dark)** | **Search: `#feature`** |
+| <img src="docs/screenshots/markdown.png" alt="Card description rendered as Markdown" width="420"> | <img src="docs/screenshots/search.png" alt="Filtering cards by label" width="420"> |
+| **Mobile** | |
+| <img src="docs/screenshots/mobile.png" alt="Mobile layout" width="200"> | |
 
 ## Architecture
 
@@ -156,7 +159,7 @@ GitHub Actions run lint, typecheck, unit tests, the build and the end-to-end sui
 ## Roadmap
 
 - [x] Checklists (sub-tasks) inside cards with progress on the card face (v1.1.0)
-- [ ] Markdown rendering for descriptions
+- [x] Markdown rendering for descriptions (v1.2.0)
 - [ ] Optional sync through a tiny backend or a GitHub Gist
 - [ ] Card archive and activity history
 - [ ] Swimlanes and per-board colour themes

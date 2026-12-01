@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-01
+
+### Added
+
+- Card descriptions render as GitHub-flavoured Markdown (lists, code, links, emphasis), with an Edit/Preview toggle. Double-click the preview to edit.
+- Rendered HTML is sanitised with DOMPurify: scripts, event handlers, images and `javascript:` links are removed, and links open with `rel="noopener noreferrer"`.
+
 ## [1.1.0] - 2026-12-01
 
 ### Added
@@ -39,6 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - GitHub Actions for CI, GitHub Pages deployment and tagged releases with static zips.
 - Dockerfile (unprivileged nginx) and docker-compose for self-hosting.
 
-[Unreleased]: https://github.com/OWNER/flowboard/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/OWNER/flowboard/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/OWNER/flowboard/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/OWNER/flowboard/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/OWNER/flowboard/releases/tag/v1.0.0
