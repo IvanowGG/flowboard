@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { renderMarkdown } from '../lib/markdown';
 import { findColumnOfCard } from '../state/reducer';
 import { useStore } from '../state/store';
 import { LABEL_COLORS, type Board, type LabelColor } from '../types';
@@ -19,6 +20,8 @@ export function CardDialog({ board, cardId, onClose }: CardDialogProps) {
 
   const [title, setTitle] = useState(card?.title ?? '');
   const [description, setDescription] = useState(card?.description ?? '');
+  // Show rendered Markdown by default when there is a description.
+  const [editingDescription, setEditingDescription] = useState(!card?.description);
   const [newLabel, setNewLabel] = useState('');
   const [newColor, setNewColor] = useState<LabelColor>('blue');
 
@@ -76,17 +79,48 @@ export function CardDialog({ board, cardId, onClose }: CardDialogProps) {
           />
         </label>
 
-        <label className="field">
-          <span className="field__label">Description</span>
-          <textarea
-            className="input"
-            rows={5}
-            value={description}
-            placeholder="Add more detail…"
-            onChange={(event) => setDescription(event.target.value)}
-            onBlur={saveText}
-          />
-        </label>
+        <div className="field">
+          <div className="field__head">
+            <label className="field__label" htmlFor="card-description">
+              Description
+            </label>
+            {description.trim() && (
+              <button
+                type="button"
+                className="link-button"
+                aria-pressed={!editingDescription}
+                onClick={() => {
+                  if (editingDescription) saveText();
+                  setEditingDescription((editing) => !editing);
+                }}
+              >
+                {editingDescription ? 'Preview' : 'Edit'}
+              </button>
+            )}
+          </div>
+          {editingDescription || !description.trim() ? (
+            <textarea
+              id="card-description"
+              className="input"
+              rows={5}
+              value={description}
+              placeholder="Add more detail… Markdown is supported."
+              onChange={(event) => setDescription(event.target.value)}
+              onBlur={saveText}
+            />
+          ) : (
+            <div
+              id="card-description"
+              className="markdown"
+              role="document"
+              aria-label="Description preview"
+              title="Double-click to edit"
+              onDoubleClick={() => setEditingDescription(true)}
+              // Sanitised with DOMPurify in renderMarkdown.
+              dangerouslySetInnerHTML={{ __html: renderMarkdown(description) }}
+            />
+          )}
+        </div>
 
         <div className="card-dialog__grid">
           <label className="field">

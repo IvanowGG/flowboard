@@ -56,7 +56,21 @@ export function createSeedState(now: Date = new Date(), makeId: () => string = (
       title: 'In progress',
       wipLimit: 3,
       cardIds: [
-        card('Drag me to another column', 'Cards and columns can be reordered with the mouse, touch or keyboard (focus, Space, arrows, Space).', [feature], inDays(1)),
+        card(
+          'Drag me to another column',
+          [
+            'Cards and columns can be reordered with the **mouse**, **touch** or **keyboard**:',
+            '',
+            '1. Focus a card',
+            '2. Press `Space`',
+            '3. Move with the arrow keys',
+            '4. Press `Space` again',
+            '',
+            'Descriptions support [Markdown](https://commonmark.org/help/).',
+          ].join('\n'),
+          [feature],
+          inDays(1),
+        ),
         card('Fix the login redirect', 'Users land on a blank page after signing in on Safari.', [bug], inDays(-1)),
       ],
     },

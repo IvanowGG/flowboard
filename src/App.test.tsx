@@ -77,6 +77,25 @@ describe('Flowboard app', () => {
     expect(within(card).getByText('Bug')).toBeInTheDocument();
   });
 
+  it('renders the description as Markdown and switches to editing', async () => {
+    const { user } = renderApp();
+    await user.click(screen.getByRole('button', { name: /Try the search operators/ }));
+    const dialog = screen.getByRole('dialog', { name: 'Edit card' });
+
+    const preview = within(dialog).getByRole('document', { name: 'Description preview' });
+    expect(preview.querySelector('code')).toHaveTextContent('#bug');
+
+    await user.click(within(dialog).getByRole('button', { name: 'Edit' }));
+    const textarea = within(dialog).getByRole('textbox', { name: 'Description' });
+    await user.clear(textarea);
+    await user.type(textarea, 'Ship **today**');
+    await user.click(within(dialog).getByRole('button', { name: 'Preview' }));
+
+    expect(within(dialog).getByRole('document', { name: 'Description preview' }).querySelector('strong')).toHaveTextContent(
+      'today',
+    );
+  });
+
   it('manages a checklist and shows progress on the card', async () => {
     const { user } = renderApp();
     await user.click(screen.getByRole('button', { name: /Works offline/ }));
