@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { findColumnOfCard } from '../state/reducer';
 import { useStore } from '../state/store';
 import { LABEL_COLORS, type Board, type LabelColor } from '../types';
+import { Checklist } from './Checklist';
 import { Icon } from './Icon';
 import { Modal } from './Modal';
 
@@ -195,6 +196,8 @@ export function CardDialog({ board, cardId, onClose }: CardDialogProps) {
           <Icon name="tag" size={14} /> Add label
         </button>
       </form>
+
+      <Checklist card={card} />
 
       <footer className="card-dialog__footer">
         <span className="muted">

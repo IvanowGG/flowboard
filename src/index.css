@@ -814,6 +814,147 @@ button.add-column:hover {
   background: var(--accent-soft);
 }
 
+.checklist-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 7px 1px 5px;
+  border-radius: 5px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.checklist-badge--done {
+  background: color-mix(in srgb, var(--success) 16%, transparent);
+  color: var(--success);
+}
+
+/* ==========================================================================
+   Checklist (card dialog)
+   ========================================================================== */
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.checklist__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.checklist__header .field__label {
+  margin: 0;
+}
+
+.checklist__count {
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.progress__bar {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 0.3s var(--ease);
+}
+
+.progress--done .progress__bar {
+  background: var(--success);
+}
+
+.checklist__items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checklist__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 2px 4px 2px 8px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s var(--ease);
+}
+
+.checklist__item:hover {
+  background: var(--surface-2);
+}
+
+.checklist__item input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.checklist__text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.checklist__item--done .checklist__text {
+  color: var(--text-3);
+  text-decoration: line-through;
+}
+
+.checklist__edit {
+  flex: 1;
+  min-height: 30px;
+  padding: 4px 8px;
+}
+
+.checklist__actions {
+  display: flex;
+  opacity: 0;
+  transition: opacity 0.15s var(--ease);
+}
+
+.checklist__item:hover .checklist__actions,
+.checklist__item:focus-within .checklist__actions {
+  opacity: 1;
+}
+
+.checklist__add {
+  display: flex;
+  gap: 8px;
+}
+
+.icon--flip {
+  transform: rotate(180deg);
+}
+
+@media (hover: none) {
+  .checklist__actions,
+  .label-picker__delete {
+    opacity: 1;
+  }
+}
+
 /* ==========================================================================
    Composer, menus
    ========================================================================== */

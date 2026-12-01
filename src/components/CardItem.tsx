@@ -26,6 +26,20 @@ export function DueBadge({ dueDate }: { dueDate: string }) {
   );
 }
 
+export function ChecklistBadge({ items }: { items: Card['checklist'] }) {
+  const done = items.filter((item) => item.done).length;
+  const complete = done === items.length;
+  return (
+    <span
+      className={`checklist-badge ${complete ? 'checklist-badge--done' : ''}`}
+      title={`Checklist: ${done} of ${items.length} done`}
+    >
+      <Icon name="check" size={13} />
+      {done}/{items.length}
+    </span>
+  );
+}
+
 /** Presentational card, also used inside the drag overlay. */
 export function CardFace({ card, labels }: { card: Card; labels: readonly Label[] }) {
   const cardLabels = labels.filter((label) => card.labelIds.includes(label.id));
@@ -39,9 +53,10 @@ export function CardFace({ card, labels }: { card: Card; labels: readonly Label[
         </span>
       )}
       <span className="card__title">{card.title}</span>
-      {(card.dueDate || card.description) && (
+      {(card.dueDate || card.description || card.checklist.length > 0) && (
         <span className="card__meta">
           {card.dueDate && <DueBadge dueDate={card.dueDate} />}
+          {card.checklist.length > 0 && <ChecklistBadge items={card.checklist} />}
           {card.description && (
             <span className="card__has-description" title="Has a description">
               <Icon name="text" size={14} />
