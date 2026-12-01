@@ -77,6 +77,41 @@ describe('Flowboard app', () => {
     expect(within(card).getByText('Bug')).toBeInTheDocument();
   });
 
+  it('manages a checklist and shows progress on the card', async () => {
+    const { user } = renderApp();
+    await user.click(screen.getByRole('button', { name: /Works offline/ }));
+    const dialog = screen.getByRole('dialog', { name: 'Edit card' });
+    const input = within(dialog).getByRole('textbox', { name: 'New checklist item' });
+
+    await user.type(input, 'Cache fonts{Enter}');
+    await user.type(input, 'Test airplane mode{Enter}');
+    await user.click(within(dialog).getByRole('checkbox', { name: 'Cache fonts' }));
+
+    expect(within(dialog).getByRole('progressbar', { name: 'Checklist progress' })).toHaveAttribute('aria-valuenow', '50');
+    await user.click(within(dialog).getByRole('button', { name: 'Remove "Test airplane mode"' }));
+    expect(within(dialog).getByRole('progressbar')).toHaveAttribute('aria-valuenow', '100');
+    await user.click(within(dialog).getByRole('button', { name: 'Done' }));
+
+    const card = screen.getByRole('button', { name: /Works offline/ });
+    expect(within(card).getByTitle('Checklist: 1 of 1 done')).toHaveTextContent('1/1');
+  });
+
+  it('edits a checklist item inline', async () => {
+    const { user } = renderApp();
+    await user.click(screen.getByRole('button', { name: /Polish the empty states/ }));
+    const dialog = screen.getByRole('dialog', { name: 'Edit card' });
+    await user.click(within(dialog).getByRole('button', { name: 'Edit "Dark mode check"' }));
+    const edit = within(dialog).getByRole('textbox', { name: 'Edit checklist item' });
+    await user.clear(edit);
+    await user.type(edit, 'Dark and light check{Enter}');
+    expect(within(dialog).getByRole('checkbox', { name: 'Dark and light check' })).not.toBeChecked();
+
+    await user.click(within(dialog).getByRole('button', { name: 'Move "Dark and light check" up' }));
+    const labels = within(dialog).getAllByRole('checkbox').map((box) => box.getAttribute('id'));
+    expect(labels).toHaveLength(3);
+    expect(within(dialog).getAllByRole('listitem')[1]).toHaveTextContent('Dark and light check');
+  });
+
   it('creates a new label from the dialog and applies it', async () => {
     const { user } = renderApp();
     await user.click(screen.getByRole('button', { name: /Export a backup/ }));

@@ -54,7 +54,7 @@ describe('storage', () => {
     );
     expect(result.ok).toBe(true);
     if (result.ok) {
-      expect(result.state.cards.k).toMatchObject({ description: '', labelIds: [], dueDate: null });
+      expect(result.state.cards.k).toMatchObject({ description: '', labelIds: [], dueDate: null, checklist: [] });
       expect(result.state.columns.c?.wipLimit).toBeNull();
       expect(result.state.boards.b?.labels).toEqual([]);
     }

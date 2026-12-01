@@ -16,6 +16,7 @@ const makeCard = (patch: Partial<Card>): Card => ({
   description: 'Safari shows a blank page',
   labelIds: ['l-bug'],
   dueDate: null,
+  checklist: [],
   createdAt: '',
   updatedAt: '',
   ...patch,
@@ -73,6 +74,7 @@ describe('matchesCard', () => {
     expect(match('login safari')).toBe(true);
     expect(match('login chrome')).toBe(false);
     expect(match('"blank page"')).toBe(true);
+    expect(match('cookies', { checklist: [{ id: 'i', text: 'Clear cookies', done: false }] })).toBe(true);
   });
 
   it('requires every label (prefix match)', () => {

@@ -117,6 +117,40 @@ describe('cards', () => {
   });
 });
 
+describe('checklists', () => {
+  const later = '2026-01-05T00:00:00.000Z';
+
+  it('adds, toggles, renames, reorders and removes items', () => {
+    let state = run(
+      [
+        { type: 'checklist/add', cardId: 'c1', id: 'i1', text: ' Write tests ', now: later },
+        { type: 'checklist/add', cardId: 'c1', id: 'i2', text: 'Ship', now: later },
+        { type: 'checklist/add', cardId: 'c1', id: 'blank', text: '   ', now: later },
+        { type: 'checklist/toggle', cardId: 'c1', id: 'i1', now: later },
+        { type: 'checklist/update', cardId: 'c1', id: 'i2', text: 'Ship it', now: later },
+      ],
+      fixture(),
+    );
+    expect(state.cards.c1?.checklist).toEqual([
+      { id: 'i1', text: 'Write tests', done: true },
+      { id: 'i2', text: 'Ship it', done: false },
+    ]);
+    expect(state.cards.c1?.updatedAt).toBe(later);
+
+    state = reducer(state, { type: 'checklist/move', cardId: 'c1', id: 'i2', toIndex: 0, now: later });
+    expect(state.cards.c1?.checklist.map((i) => i.id)).toEqual(['i2', 'i1']);
+
+    state = reducer(state, { type: 'checklist/remove', cardId: 'c1', id: 'i1', now: later });
+    expect(state.cards.c1?.checklist.map((i) => i.id)).toEqual(['i2']);
+  });
+
+  it('ignores blank renames and unknown cards', () => {
+    const start = run([{ type: 'checklist/add', cardId: 'c1', id: 'i1', text: 'A', now: NOW }], fixture());
+    expect(reducer(start, { type: 'checklist/update', cardId: 'c1', id: 'i1', text: ' ', now: NOW })).toBe(start);
+    expect(reducer(start, { type: 'checklist/toggle', cardId: 'nope', id: 'i1', now: NOW })).toBe(start);
+  });
+});
+
 describe('labels', () => {
   it('adds, renames and deletes labels, removing them from cards', () => {
     let state = run(
