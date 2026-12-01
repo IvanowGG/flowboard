@@ -20,5 +20,5 @@
     "noFallthroughCasesInSwitch": true,
     "strict": true
   },
-  "include": ["vite.config.ts", "pwa-assets.config.ts"]
+  "include": ["vite.config.ts", "pwa-assets.config.ts", "playwright.config.ts", "e2e"]
 }

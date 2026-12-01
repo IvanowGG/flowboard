@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Keyboard shortcuts and an in-app shortcut reference.
 - Installable PWA with offline support (service worker precaching).
 - Responsive layout with snap-scrolling columns on phones.
+- Vitest + Testing Library unit/component tests and a Playwright end-to-end suite for drag and drop.
 - GitHub Actions for CI, GitHub Pages deployment and tagged releases with static zips.
 - Dockerfile (unprivileged nginx) and docker-compose for self-hosting.
 

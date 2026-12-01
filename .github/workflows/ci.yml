@@ -27,3 +27,24 @@ jobs:
       - run: npm run typecheck
       - run: npm run test:coverage
       - run: npm run build
+
+  e2e:
+    name: End-to-end (Playwright, Chrome)
+    runs-on: ubuntu-latest
+    needs: check
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # ubuntu-latest ships Google Chrome, so no browser download is needed.
+      - run: npm run test:e2e
+        env:
+          PW_CHANNEL: chrome
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-traces
+          path: test-results/

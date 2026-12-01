@@ -30,3 +30,5 @@ AGENTS.md
 *.skill
 skills/
 .cursor/
+test-results/
+playwright-report/

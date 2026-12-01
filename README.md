@@ -104,6 +104,8 @@ Data is stored under the `localStorage` keys `flowboard:state` and `flowboard:th
 | Light | Dark |
 | --- | --- |
 | <img src="docs/screenshots/board-light.png" alt="Light theme" width="420"> | <img src="docs/screenshots/board-dark.png" alt="Dark theme" width="420"> |
+| **Card editor** | **Keyboard shortcuts** |
+| <img src="docs/screenshots/card-dialog.png" alt="Card editor dialog with labels and due date" width="420"> | <img src="docs/screenshots/shortcuts.png" alt="Keyboard shortcut reference" width="420"> |
 | **Search: `#feature`** | **Mobile** |
 | <img src="docs/screenshots/search.png" alt="Filtering cards by label" width="420"> | <img src="docs/screenshots/mobile.png" alt="Mobile layout" width="200"> |
 
@@ -140,11 +142,15 @@ npm run lint           # ESLint (typescript-eslint, react-hooks)
 npm run typecheck      # tsc -b
 npm test               # Vitest + Testing Library (jsdom)
 npm run test:coverage  # with V8 coverage
+npm run test:e2e       # Playwright against the production build (uses installed Chrome;
+                       # PW_CHANNEL=msedge on Windows without Chrome)
 npm run build          # type-check and production build (PWA included)
 npm run preview        # serve the production build
 ```
 
-GitHub Actions run lint, typecheck, tests and the build on every push and pull request (`ci.yml`). They deploy `main` to GitHub Pages (`pages.yml`), and on a `v*` tag they publish a GitHub Release with ready-to-host zips (`release.yml`).
+The Playwright suite drives real pointer and keyboard drag and drop, column reordering with undo, and persistence across reloads.
+
+GitHub Actions run lint, typecheck, unit tests, the build and the end-to-end suite on every push and pull request (`ci.yml`). They deploy `main` to GitHub Pages (`pages.yml`), and on a `v*` tag they publish a GitHub Release with ready-to-host zips (`release.yml`).
 
 ## Roadmap
 
